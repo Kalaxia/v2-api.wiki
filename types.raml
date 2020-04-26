@@ -1,0 +1,27 @@
+#%RAML 1.0
+title: Definition of Kalaxia types
+
+types:
+  PlayerID:
+    type: number
+  LobbyID:
+    type: number
+
+  Player:
+    type: object
+    properties:
+      id: PlayerID
+      username: string
+
+  Lobby:
+    type: object
+    properties:
+      id: LobbyID
+      creator?: PlayerID
+      players: PlayerID[]
+
+  ErrorMessage:
+    type: object
+    properties:
+      code: number
+      message: string

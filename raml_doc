@@ -1,0 +1,5 @@
+#!/bin/bash
+
+raml2html -v --theme raml2html-markdown-theme -i api.raml > api.md.out
+
+cat _api-header.md api.md.out _api-footer.md > REST-API-Documentation.md
