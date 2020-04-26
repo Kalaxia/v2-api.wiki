@@ -1,0 +1,48 @@
+#%RAML 1.0
+title: REST API of Kalaxia
+baseUri: http://kalaxia.org/api/
+
+uses:
+  Types: types.raml
+
+/lobbies:
+  get:
+    description: Retrieve the list of currently live lobbies.
+    responses:
+      200:
+        body:
+          application/json:
+            type: Types.Lobby[]
+
+  /{lobbyId}:
+    get:
+      description: Retrieve details about a lobby indexed by lobbyId.
+      responses:
+        200:
+          body:
+            application/json:
+              type: Types.Lobby
+    /players:
+      get:
+        description: Retrieve the list of players currently connected to the
+          lobby.
+        responses:
+          200:
+            body:
+              application/json:
+                type: Types.Player[]
+      post:
+        description: Join a lobby.
+        responses:
+          200:
+            body:
+              application/json:
+                type: Types.ErrorMessage
+
+  post:
+    description: Create a lobby, returning its ID.
+    responses:
+      200:
+        body:
+          application/json:
+            type: Types.LobbyID
