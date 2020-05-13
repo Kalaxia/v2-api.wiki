@@ -12,7 +12,7 @@ Internaly, a `System` can be seen as a multi-threaded environment executing sche
 
 Tasks are of different nature:
 - Execute some code at a given time
-- Process a `Message` existing in a __mailbox__.
+- Process a `Message` existing in a _mailbox_.
 - ...
 
 #### Actors
@@ -32,8 +32,8 @@ through messages (an [`Addr<T>`](https://docs.rs/actix/0.9.0/actix/struct.Addr.h
 #### Messages
 
 Some jobs are triggered by messages sent between actors. When an actor starts
-living, the system creates a __mailbox__ for it for each message type it can
-handle. Whenever a message is sent through a __mailbox__, a free worker thread
+living, the system creates a _mailbox_ for it for each message type it can
+handle. Whenever a message is sent through a _mailbox_, a free worker thread
 will execute the provided code to handle this message.
 
 To provide the code needed for an actor `A` to handle a message of type `M`, you need to implement `Handler<M> for A`.
